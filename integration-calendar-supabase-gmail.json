@@ -1,0 +1,164 @@
+{
+    "name": "Integration Google Calendar, Supabase, Gmail",
+    "flow": [
+        {
+            "id": 1,
+            "module": "google-calendar:watchEvents",
+            "version": 5,
+            "parameters": {
+                "q": "",
+                "limit": 2,
+                "select": "create",
+                "calendar": "YOUR_CALENDAR_EMAIL",
+                "eventTypes": [],
+                "__IMTCONN__": null,
+                "showDeleted": false
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": -22,
+                    "y": -64
+                }
+            }
+        },
+        {
+            "id": 3,
+            "module": "supabase:createARow",
+            "version": 1,
+            "parameters": {
+                "__IMTCONN__": null
+            },
+            "mapper": {
+                "table": "calendar_events",
+                "title": "{{1.summary}}",
+                "end_time": "{{1.end}}",
+                "Naam: start_time": "{{1.start}}"
+            },
+            "metadata": {
+                "designer": {
+                    "x": -13,
+                    "y": 374
+                }
+            }
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": [
+                [
+                    {
+                        "id": 6,
+                        "module": "google-sheets:filterRows",
+                        "version": 2,
+                        "parameters": {
+                            "__IMTCONN__": null
+                        },
+                        "mapper": {
+                            "from": "drive",
+                            "sheetId": "Sheet1",
+                            "sortOrder": "asc",
+                            "spreadsheetId": "YOUR_SPREADSHEET_ID",
+                            "tableFirstRow": "A1:CZ1",
+                            "includesHeaders": true,
+                            "valueRenderOption": "FORMATTED_VALUE",
+                            "dateTimeRenderOption": "FORMATTED_STRING"
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 729,
+                                "y": -53
+                            }
+                        }
+                    },
+                    {
+                        "id": 7,
+                        "module": "supabase:createARow",
+                        "version": 1,
+                        "parameters": {
+                            "__IMTCONN__": null
+                        },
+                        "mapper": {
+                            "name": "{{6.`0`}}",
+                            "table": "leads",
+                            "status": "{{6.`1`}}",
+                            "last_contact": "{{6.`2`}}"
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 738,
+                                "y": 369
+                            }
+                        }
+                    }
+                ],
+                [
+                    {
+                        "id": 4,
+                        "module": "google-email:executeEmailSearchQuery",
+                        "version": 4,
+                        "parameters": {
+                            "__IMTCONN__": null
+                        },
+                        "mapper": {
+                            "date": {},
+                            "size": {
+                                "unit": "M",
+                                "criteria": "larger"
+                            },
+                            "limit": "10",
+                            "folder": "INBOX",
+                            "format": "full",
+                            "criteria": "all",
+                            "filterType": "simpleSearch",
+                            "hasAttachment": false,
+                            "includeHtmlBody": false
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 376,
+                                "y": -49
+                            }
+                        }
+                    },
+                    {
+                        "id": 5,
+                        "module": "supabase:createARow",
+                        "version": 1,
+                        "parameters": {
+                            "__IMTCONN__": null
+                        },
+                        "mapper": {
+                            "table": "emails",
+                            "sender": "{{4.fromName}} {{4.fromEmail}}",
+                            "subject": "{{4.subject}}",
+                            "is_urgent": false
+                        },
+                        "metadata": {
+                            "designer": {
+                                "x": 379,
+                                "y": 368
+                            }
+                        }
+                    }
+                ]
+            ]
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
