@@ -10,7 +10,7 @@ An AI-powered automation system built in **Make.com**. It collects calendar even
 
 | Orchestrator (answers questions) | Integration (collects data) |
 |---|---|
-| ![Orchestrator scenario](screenshots/make-head.png) | ![Integration scenario](screenshots/integration.png) |
+| ![Orchestrator scenario](Orchestrator-scenario.png) | ![Integration scenario](screenshots/integration.png) |
 
 **Video walkthrough:** [Watch the explanation](https://youtu.be/YOUR_VIDEO_LINK)
 
