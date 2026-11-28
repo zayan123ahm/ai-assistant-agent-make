@@ -183,5 +183,5 @@ The response is a plain-language answer written by the AI model.
 ## Author
 
 **Zayan**, VA and Make.com Automation
-Portfolio: [zayan-assist.netlify.app](https://zayan-assist.netlify.app)
+Portfolio: [zayan-assist.netlify.app](https://zayan-assist.is-a.dev/)
 GitHub: [@zayan123ahm](https://github.com/zayan123ahm)
