@@ -1,0 +1,356 @@
+{
+    "name": "make (head)",
+    "flow": [
+        {
+            "id": 1,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": null,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": -14,
+                    "y": -17
+                }
+            }
+        },
+        {
+            "id": 2,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 244,
+                    "y": -20
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 3,
+                            "module": "supabase:searchRows",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": null
+                            },
+                            "filter": {
+                                "name": "Calendar",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{1.question}}",
+                                            "b": "meeting",
+                                            "o": "text:contain:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "limit": "10",
+                                "table": "calendar_events"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 528,
+                                    "y": -299
+                                }
+                            }
+                        },
+                        {
+                            "id": 7,
+                            "module": "util:TextAggregator",
+                            "version": 1,
+                            "parameters": {
+                                "feeder": 3,
+                                "rowSeparator": ""
+                            },
+                            "mapper": {
+                                "value": "Title: {{3.title}} , Start: {{3.`Naam: start_time`}} , End: {{3.end_time}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 924,
+                                    "y": -298
+                                }
+                            }
+                        },
+                        {
+                            "id": 21,
+                            "module": "groq:chatCompletion",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": null
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "model": "qwen/qwen3.8-27b",
+                                "messages": [
+                                    {
+                                        "role": "user",
+                                        "content": "{{7.text}}"
+                                    }
+                                ],
+                                "max_tokens": "2000",
+                                "response_format": "text"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1289,
+                                    "y": -302
+                                }
+                            }
+                        },
+                        {
+                            "id": 10,
+                            "module": "gateway:WebhookRespond",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {
+                                "body": "{{21.result}}",
+                                "status": "200",
+                                "headers": [
+                                    {
+                                        "key": "Access-Control-Allow-Origin",
+                                        "value": "*"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1606,
+                                    "y": -307
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 11,
+                            "module": "supabase:searchRows",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": null
+                            },
+                            "filter": {
+                                "name": "Email",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{1.question}}",
+                                            "b": "mail",
+                                            "o": "text:contain:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "limit": "10",
+                                "table": "emails"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 568,
+                                    "y": 21
+                                }
+                            }
+                        },
+                        {
+                            "id": 12,
+                            "module": "util:TextAggregator",
+                            "version": 1,
+                            "parameters": {
+                                "feeder": 11,
+                                "rowSeparator": ""
+                            },
+                            "mapper": {
+                                "value": "Subject: {{11.subject}} , Sender: {{11.sender}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 959,
+                                    "y": 26
+                                }
+                            }
+                        },
+                        {
+                            "id": 24,
+                            "module": "groq:chatCompletion",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": null
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "model": "qwen/qwen3.8-27b",
+                                "messages": [
+                                    {
+                                        "role": "user",
+                                        "content": "{{12.text}}"
+                                    }
+                                ],
+                                "max_tokens": "2000",
+                                "response_format": "text"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1300,
+                                    "y": 34
+                                }
+                            }
+                        },
+                        {
+                            "id": 14,
+                            "module": "gateway:WebhookRespond",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {
+                                "body": "{{24.result}}",
+                                "status": "200",
+                                "headers": [
+                                    {
+                                        "key": "Access-Control-Allow-Origin",
+                                        "value": "*"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1627,
+                                    "y": 34
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 15,
+                            "module": "supabase:searchRows",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": null
+                            },
+                            "filter": {
+                                "name": "Leads",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{1.question}}",
+                                            "b": "lead",
+                                            "o": "text:contain:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "limit": "10",
+                                "table": "leads"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 532,
+                                    "y": 361
+                                }
+                            }
+                        },
+                        {
+                            "id": 16,
+                            "module": "util:TextAggregator",
+                            "version": 1,
+                            "parameters": {
+                                "feeder": 15,
+                                "rowSeparator": ""
+                            },
+                            "mapper": {
+                                "value": "Name: {{15.name}} , Status: {{15.status}} , Last-contact: {{15.last_contact}}"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 956,
+                                    "y": 367
+                                }
+                            }
+                        },
+                        {
+                            "id": 25,
+                            "module": "groq:chatCompletion",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": null
+                            },
+                            "filter": null,
+                            "mapper": {
+                                "model": "qwen/qwen3.8-27b",
+                                "messages": [
+                                    {
+                                        "role": "user",
+                                        "content": "{{16.text}}"
+                                    }
+                                ],
+                                "max_tokens": "2000",
+                                "response_format": "text"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1341,
+                                    "y": 368
+                                }
+                            }
+                        },
+                        {
+                            "id": 18,
+                            "module": "gateway:WebhookRespond",
+                            "version": 1,
+                            "parameters": {},
+                            "mapper": {
+                                "body": "{{25.result}}",
+                                "status": "200",
+                                "headers": [
+                                    {
+                                        "key": "Access-Control-Allow-Origin",
+                                        "value": "*"
+                                    }
+                                ]
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1650,
+                                    "y": 371
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
