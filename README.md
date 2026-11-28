@@ -1,4 +1,4 @@
-# ai-assistant-agent-make
+# Ai-Assistant-Agent-Make
 An AI-powered automation system built in **Make.com**. It collects calendar events, emails and leads into a **Supabase** database, then lets anyone ask plain-English questions like *"What meetings do I have?"* or *"Show me my latest leads"* and get a clear answer written by an AI model.
 
 > **Built by Zayan, VA and Make.com Automation**
